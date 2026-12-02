@@ -1,0 +1,22 @@
+Flask
+numpy
+seaborn
+matplotlib
+scikit-learn
+mlflow
+plotly
+scipy
+evidently
+boto3
+botocore
+from_root
+python-box
+ensure
+joblib
+pandas <= 3.1
+xgboost
+catboost
+dvc
+uvicorn
+jinja2
+pymongo
