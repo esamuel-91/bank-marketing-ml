@@ -226,5 +226,6 @@ __marimo__/
 
 logs
 research/data
+research/catboost_info
 mlruns
 atlas-credentials.env

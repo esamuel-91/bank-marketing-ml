@@ -20,3 +20,5 @@ dvc
 uvicorn
 jinja2
 pymongo
+optuna
+nbformat
