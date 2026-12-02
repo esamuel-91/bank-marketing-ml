@@ -6,8 +6,8 @@ stages:
     deps:
     - path: config
       hash: md5
-      md5: bd2311dc3622ddd7254f7120ef349787.dir
-      size: 1497
+      md5: 4f568d026f2ebf837f37d6b1a71515ca.dir
+      size: 2106
       nfiles: 3
     - path: src/bank_marketing_ml/components/data_ingestion.py
       hash: md5
@@ -33,3 +33,35 @@ stages:
       md5: 74083e7fad92fb7af8d9cbc137aa80cc.dir
       size: 875473
       nfiles: 2
+  data_validation:
+    cmd: uv run src/bank_marketing_ml/pipeline/training_pipeline.py 
+      data_validation
+    deps:
+    - path: config
+      hash: md5
+      md5: 4f568d026f2ebf837f37d6b1a71515ca.dir
+      size: 2106
+      nfiles: 3
+    - path: src/bank_marketing_ml/components/data_validation.py
+      hash: md5
+      md5: 63f7b400a4416c1852e5866a0c710cfa
+      size: 9723
+    - path: src/bank_marketing_ml/pipeline/stage_02_data_validation.py
+      hash: md5
+      md5: 4927324ad0e3c24e251a2e9db3853836
+      size: 501
+    params:
+      config/params.yaml:
+        VALIDATION.drift_share_threshold: 0.4
+        VALIDATION.missing_rate: 0.2
+    outs:
+    - path: artifacts/data_validation/drift_report/
+      hash: md5
+      md5: cc078ea8e46d33babde6387dfa3a222a.dir
+      size: 4440158
+      nfiles: 2
+    - path: artifacts/data_validation/validation_status/
+      hash: md5
+      md5: 68c90960224a799ab03e4a88380de286.dir
+      size: 401
+      nfiles: 1
