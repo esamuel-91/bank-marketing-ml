@@ -52,7 +52,7 @@ class ModelTrainer:
                 ),
                 verbose=False,
                 random_seed=self.config.MODEL_PARAMS.random_state,
-                thread_count=1,  # Keep 1 here since cross_val_score uses n_jobs
+                thread_count=1,
             )
 
         elif model_name == "GradientBoostingClassifier":
@@ -150,6 +150,30 @@ class ModelTrainer:
             raise ValueError(f"Unknown model: {model_name}")
 
     def initiate_trainer(self):
+        """
+        ModelTrainer handles hyperparameter optimization, model selection,
+        and training using Optuna and stratified K-fold cross-validation.
+
+        The component evaluates four classifiers:
+            1. SVC
+            2. CatBoostClassifier
+            3. GradientBoostingClassifier
+            4. RandomForestClassifier
+
+        The training process involves:
+            1. Loading transformed training data.
+            2. Separating features and target variables.
+            3. Optimizing model hyperparameters using Optuna (TPE sampler).
+            4. Evaluating models using stratified K-fold cross-validation.
+            5. Selecting the best model based on the configured scoring metric.
+            6. Retraining the best model on the complete training dataset.
+            7. Saving the trained model.
+            8. Logging parameters, metrics, and training status using MLflow.
+
+        Attributes:
+            config (ModelTrainerConfig): Configuration containing training
+            data paths, optimization settings, and model artifact details.
+        """
         with mlflow.start_run(nested=True, run_name="Training Model"):
             try:
                 logger.info("Loading the train array for model training")
