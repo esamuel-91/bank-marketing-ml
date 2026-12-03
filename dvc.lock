@@ -6,8 +6,8 @@ stages:
     deps:
     - path: config
       hash: md5
-      md5: 4f568d026f2ebf837f37d6b1a71515ca.dir
-      size: 2106
+      md5: 508abd428b6e57c3242042da4651ad22.dir
+      size: 2211
       nfiles: 3
     - path: src/bank_marketing_ml/components/data_ingestion.py
       hash: md5
@@ -39,8 +39,8 @@ stages:
     deps:
     - path: config
       hash: md5
-      md5: 4f568d026f2ebf837f37d6b1a71515ca.dir
-      size: 2106
+      md5: 508abd428b6e57c3242042da4651ad22.dir
+      size: 2211
       nfiles: 3
     - path: src/bank_marketing_ml/components/data_validation.py
       hash: md5
@@ -57,7 +57,7 @@ stages:
     outs:
     - path: artifacts/data_validation/drift_report/
       hash: md5
-      md5: cc078ea8e46d33babde6387dfa3a222a.dir
+      md5: f3716406651067ea3e989963d8f1b0ac.dir
       size: 4440158
       nfiles: 2
     - path: artifacts/data_validation/validation_status/
@@ -65,3 +65,37 @@ stages:
       md5: 68c90960224a799ab03e4a88380de286.dir
       size: 401
       nfiles: 1
+  data_transformation:
+    cmd: uv run src/bank_marketing_ml/pipeline/training_pipeline.py 
+      data_transformation
+    deps:
+    - path: config
+      hash: md5
+      md5: 508abd428b6e57c3242042da4651ad22.dir
+      size: 2211
+      nfiles: 3
+    - path: src/bank_marketing_ml/components/data_transformation.py
+      hash: md5
+      md5: f5616e3025f4d6388bea91a5f9ca8e36
+      size: 6893
+    - path: src/bank_marketing_ml/pipeline/stage_03_data_transformation.py
+      hash: md5
+      md5: 5bfb3380d936d14a72754a2553352f64
+      size: 541
+    params:
+      config/params.yaml:
+        TRANSFORMATION.cat_imputer: most_frequent
+        TRANSFORMATION.encoder: onehot
+        TRANSFORMATION.num_imputer: median
+        TRANSFORMATION.scaler: standard
+    outs:
+    - path: artifacts/data_transformation/obj_transformation/
+      hash: md5
+      md5: 585df5eabb246de51805a97279c75617.dir
+      size: 6798
+      nfiles: 2
+    - path: artifacts/data_transformation/transformed_arr/
+      hash: md5
+      md5: 2826968b5c6686bc9bfeceaf5fa469c7.dir
+      size: 4554352
+      nfiles: 2

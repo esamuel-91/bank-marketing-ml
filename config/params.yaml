@@ -6,3 +6,9 @@ INGESTION:
 VALIDATION:
   drift_share_threshold: 0.4
   missing_rate: 0.20
+
+TRANSFORMATION:
+  encoder: onehot
+  scaler: standard
+  num_imputer: median
+  cat_imputer: most_frequent
