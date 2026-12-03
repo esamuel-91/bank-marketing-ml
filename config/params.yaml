@@ -101,3 +101,7 @@ MODEL_PARAMS:
         - log2
     bootstrap: true
     class_weight: balanced
+
+MODEL_EVALUATION:
+  metric_name: f1
+  threshold: 0.66

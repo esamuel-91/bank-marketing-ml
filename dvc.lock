@@ -6,8 +6,8 @@ stages:
     deps:
     - path: config
       hash: md5
-      md5: 1665a29664f81a2bd2eca8d3242aeceb.dir
-      size: 3624
+      md5: 96904ccc2305f05ce637f7a005373fff.dir
+      size: 3679
       nfiles: 3
     - path: src/bank_marketing_ml/components/data_ingestion.py
       hash: md5
@@ -39,8 +39,8 @@ stages:
     deps:
     - path: config
       hash: md5
-      md5: 1665a29664f81a2bd2eca8d3242aeceb.dir
-      size: 3624
+      md5: 96904ccc2305f05ce637f7a005373fff.dir
+      size: 3679
       nfiles: 3
     - path: src/bank_marketing_ml/components/data_validation.py
       hash: md5
@@ -57,7 +57,7 @@ stages:
     outs:
     - path: artifacts/data_validation/drift_report/
       hash: md5
-      md5: f2934e8f84d4c785c26f8b847d0dc377.dir
+      md5: 618c8af4988e5190ff34bf44a6fea9b0.dir
       size: 4440158
       nfiles: 2
     - path: artifacts/data_validation/validation_status/
@@ -71,8 +71,8 @@ stages:
     deps:
     - path: config
       hash: md5
-      md5: 1665a29664f81a2bd2eca8d3242aeceb.dir
-      size: 3624
+      md5: 96904ccc2305f05ce637f7a005373fff.dir
+      size: 3679
       nfiles: 3
     - path: src/bank_marketing_ml/components/data_transformation.py
       hash: md5
@@ -105,13 +105,13 @@ stages:
     deps:
     - path: config
       hash: md5
-      md5: 1665a29664f81a2bd2eca8d3242aeceb.dir
-      size: 3624
+      md5: 96904ccc2305f05ce637f7a005373fff.dir
+      size: 3679
       nfiles: 3
     - path: src/bank_marketing_ml/components/model_trainer.py
       hash: md5
-      md5: 1b6b9ce3310b761b9f25d6b1214f2cec
-      size: 13289
+      md5: c567f936e9cd07dbf07d58288b0ab319
+      size: 14340
     - path: src/bank_marketing_ml/pipeline/stage_04_model_trainer.py
       hash: md5
       md5: fabc9a59a20a428aa16f67f5cf2bc527
@@ -210,4 +210,31 @@ stages:
       hash: md5
       md5: 23d2096f11feeb6f9e986458ece03844.dir
       size: 18898921
+      nfiles: 1
+  model_evaluation:
+    cmd: uv run src/bank_marketing_ml/pipeline/training_pipeline.py 
+      model_evaluation
+    deps:
+    - path: config
+      hash: md5
+      md5: 96904ccc2305f05ce637f7a005373fff.dir
+      size: 3679
+      nfiles: 3
+    - path: src/bank_marketing_ml/components/model_evaluation.py
+      hash: md5
+      md5: bbf78416684ec450c232627285ca9157
+      size: 5215
+    - path: src/bank_marketing_ml/pipeline/stage_05_model_evaluation.py
+      hash: md5
+      md5: fb6437e6c3dab21834d3ffa379d9ca78
+      size: 495
+    params:
+      config/params.yaml:
+        MODEL_EVALUATION.metric_name: f1
+        MODEL_EVALUATION.threshold: 0.66
+    outs:
+    - path: artifacts/model_evaluation/evaluation_result/
+      hash: md5
+      md5: 81eb5444613d6b34cf51f8d6dc124aa2.dir
+      size: 399
       nfiles: 1

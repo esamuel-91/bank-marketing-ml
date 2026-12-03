@@ -94,7 +94,7 @@ class ConfigurationManager:
 
     def get_evaluation_config(self) -> ModelEvaluationConfig:
         config = self.config.model_evaluation
-        params = self.params.EVALUATION
+        params = self.params.MODEL_EVALUATION
 
         create_directories([config.root_dir])
 
