@@ -6,8 +6,8 @@ stages:
     deps:
     - path: config
       hash: md5
-      md5: 508abd428b6e57c3242042da4651ad22.dir
-      size: 2211
+      md5: 1665a29664f81a2bd2eca8d3242aeceb.dir
+      size: 3624
       nfiles: 3
     - path: src/bank_marketing_ml/components/data_ingestion.py
       hash: md5
@@ -39,8 +39,8 @@ stages:
     deps:
     - path: config
       hash: md5
-      md5: 508abd428b6e57c3242042da4651ad22.dir
-      size: 2211
+      md5: 1665a29664f81a2bd2eca8d3242aeceb.dir
+      size: 3624
       nfiles: 3
     - path: src/bank_marketing_ml/components/data_validation.py
       hash: md5
@@ -57,7 +57,7 @@ stages:
     outs:
     - path: artifacts/data_validation/drift_report/
       hash: md5
-      md5: f3716406651067ea3e989963d8f1b0ac.dir
+      md5: f2934e8f84d4c785c26f8b847d0dc377.dir
       size: 4440158
       nfiles: 2
     - path: artifacts/data_validation/validation_status/
@@ -71,8 +71,8 @@ stages:
     deps:
     - path: config
       hash: md5
-      md5: 508abd428b6e57c3242042da4651ad22.dir
-      size: 2211
+      md5: 1665a29664f81a2bd2eca8d3242aeceb.dir
+      size: 3624
       nfiles: 3
     - path: src/bank_marketing_ml/components/data_transformation.py
       hash: md5
@@ -99,3 +99,115 @@ stages:
       md5: 2826968b5c6686bc9bfeceaf5fa469c7.dir
       size: 4554352
       nfiles: 2
+  model_trainer:
+    cmd: uv run src/bank_marketing_ml/pipeline/training_pipeline.py 
+      model_trainer
+    deps:
+    - path: config
+      hash: md5
+      md5: 1665a29664f81a2bd2eca8d3242aeceb.dir
+      size: 3624
+      nfiles: 3
+    - path: src/bank_marketing_ml/components/model_trainer.py
+      hash: md5
+      md5: 1b6b9ce3310b761b9f25d6b1214f2cec
+      size: 13289
+    - path: src/bank_marketing_ml/pipeline/stage_04_model_trainer.py
+      hash: md5
+      md5: fabc9a59a20a428aa16f67f5cf2bc527
+      size: 479
+    params:
+      config/params.yaml:
+        MODEL_PARAMS.CatBoostClassifier:
+          iterations:
+            low: 100
+            high: 500
+          depth:
+            low: 4
+            high: 10
+          learning_rate:
+            low: 0.01
+            high: 0.3
+            log: true
+          l2_leaf_reg:
+            low: 1.0
+            high: 10.0
+          random_strength:
+            low: 0.0
+            high: 5.0
+          bagging_temperature:
+            low: 0.0
+            high: 5.0
+        MODEL_PARAMS.GradientBoostingClassifier:
+          n_estimators:
+            low: 50
+            high: 300
+          learning_rate:
+            low: 0.01
+            high: 0.3
+            log: true
+          max_depth:
+            low: 2
+            high: 8
+          subsample:
+            low: 0.6
+            high: 1.0
+          min_samples_split:
+            low: 2
+            high: 20
+          min_samples_leaf:
+            low: 1
+            high: 10
+        MODEL_PARAMS.RandomForestClassifier:
+          n_estimators:
+            low: 100
+            high: 500
+          max_depth:
+            low: 3
+            high: 30
+          min_samples_split:
+            low: 2
+            high: 20
+          min_samples_leaf:
+            low: 1
+            high: 10
+          max_features:
+            choices:
+            - sqrt
+            - log2
+          bootstrap: true
+          class_weight: balanced
+        MODEL_PARAMS.SVC:
+          C:
+            low: 0.001
+            high: 1000.0
+            log: true
+          kernel:
+            choices:
+            - linear
+            - rbf
+            - poly
+            - sigmoid
+          degree:
+            low: 2
+            high: 5
+          gamma:
+            low: 0.0001
+            high: 1.0
+            log: true
+          coef0:
+            low: 0.0
+            high: 1.0
+          class_weight: balanced
+          probability: false
+        MODEL_PARAMS.cv_folds: 5
+        MODEL_PARAMS.n_jobs: -1
+        MODEL_PARAMS.n_trials: 30
+        MODEL_PARAMS.random_state: 42
+        MODEL_PARAMS.scoring: f1
+    outs:
+    - path: artifacts/model_trainer/trained_model/
+      hash: md5
+      md5: 23d2096f11feeb6f9e986458ece03844.dir
+      size: 18898921
+      nfiles: 1

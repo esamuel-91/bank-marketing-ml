@@ -12,3 +12,92 @@ TRANSFORMATION:
   scaler: standard
   num_imputer: median
   cat_imputer: most_frequent
+
+MODEL_PARAMS:
+  random_state: 42
+  scoring: f1
+  cv_folds: 5
+  n_trials: 30
+  n_jobs: -1
+
+  SVC:
+    C:
+      low: 0.001
+      high: 1000.0
+      log: true
+    kernel:
+      choices: ["linear", "rbf", "poly", "sigmoid"]
+    degree:
+      low: 2
+      high: 5
+    gamma:
+      low: 0.0001
+      high: 1.0
+      log: true
+    coef0:
+      low: 0.0
+      high: 1.0
+    class_weight: "balanced"
+    probability: false
+
+  CatBoostClassifier:
+    iterations:
+      low: 100
+      high: 500
+    depth:
+      low: 4
+      high: 10
+    learning_rate:
+      low: 0.01
+      high: 0.3
+      log: true
+    l2_leaf_reg:
+      low: 1.0
+      high: 10.0
+    random_strength:
+      low: 0.0
+      high: 5.0
+    bagging_temperature:
+      low: 0.0
+      high: 5.0
+
+  GradientBoostingClassifier:
+    n_estimators:
+      low: 50
+      high: 300
+    learning_rate:
+      low: 0.01
+      high: 0.3
+      log: true
+    max_depth:
+      low: 2
+      high: 8
+    subsample:
+      low: 0.6
+      high: 1.0
+    min_samples_split:
+      low: 2
+      high: 20
+    min_samples_leaf:
+      low: 1
+      high: 10
+
+  RandomForestClassifier:
+    n_estimators:
+      low: 100
+      high: 500
+    max_depth:
+      low: 3
+      high: 30
+    min_samples_split:
+      low: 2
+      high: 20
+    min_samples_leaf:
+      low: 1
+      high: 10
+    max_features:
+      choices:
+        - sqrt
+        - log2
+    bootstrap: true
+    class_weight: balanced
